@@ -1,81 +1,40 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowDownToLine, ArrowRight, Briefcase, Database, Cpu } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { heroContent } from '../../data/siteContent'
 
-/**
- * Profile photo lives at public/images/profile-photo.png.
- * Replace that file at any time — same filename, page auto-updates on next build.
- * Falls back to a neutral lavender placeholder if the image is missing.
- */
 const PROFILE_PHOTO_SRC = '/images/profile-photo.png'
 
-const expertise = [
-  { label: 'Administrative Support', icon: Briefcase },
-  { label: 'Data Management', icon: Database },
-  { label: 'IT Solutions', icon: Cpu },
-]
-
 const stagger = (i) => ({
-  initial: { opacity: 0, y: 16 },
+  initial: { opacity: 0, y: 12 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 },
+  transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: i * 0.05 },
 })
 
 function ProfilePhoto() {
-  const [hasError, setHasError] = useState(false)
-
   return (
-    <div className="relative mx-auto w-full max-w-[400px] md:mx-0 md:max-w-none">
-      {/* Soft lavender glow */}
+    <div className="relative mx-auto w-full max-w-[340px] lg:max-w-[380px]">
       <div
-        className="absolute -inset-4 -z-10 rounded-[28px] bg-lilac-100/60 blur-2xl"
+        className="absolute -inset-4 -z-10 rounded-[28px] bg-gradient-to-br from-lilac-100 via-lilac-50/70 to-transparent blur-2xl"
         aria-hidden
       />
-
-      {/* Square photo frame — aspect-square enforces 1:1 */}
-      <div className="relative overflow-hidden rounded-[22px] border border-lilac-200/50 bg-lilac-100 shadow-[0_16px_56px_rgba(91,58,142,0.12)] aspect-square w-full">
-        {hasError ? (
-          /* Neutral placeholder when image not found */
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-lilac-100 text-lilac-400">
-            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="none" viewBox="0 0 24 24" aria-hidden>
-              <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.5" />
-              <path stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" d="M4 20c0-3.314 3.582-6 8-6s8 2.686 8 6" />
-            </svg>
-            <p className="text-xs font-medium">Add photo at public/images/profile-photo.png</p>
-          </div>
-        ) : (
-          <img
-            src={PROFILE_PHOTO_SRC}
-            alt="Princess Angel R. Paslot"
-            loading="eager"
-            onError={() => setHasError(true)}
-            className="h-full w-full object-cover object-center"
-          />
-        )}
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[22px] border border-lilac-200/50 bg-lilac-50 shadow-[0_16px_44px_rgba(91,58,142,0.12)]">
+        <img
+          src={PROFILE_PHOTO_SRC}
+          alt="Princess Angel R. Paslot"
+          loading="eager"
+          className="h-full w-full object-cover object-center"
+        />
+        <div className="pointer-events-none absolute inset-0 rounded-[22px] ring-1 ring-inset ring-white/35" aria-hidden />
       </div>
 
-      {/* Degree badge — bottom-left */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.55, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute -bottom-4 left-4 rounded-xl border border-lilac-200/60 bg-white px-3.5 py-2 shadow-card"
-      >
-        <p className="text-[11px] font-semibold text-lilac-700">BS Information Technology</p>
-        <p className="mt-0.5 text-[10px] font-normal text-lilac-900/50">Davao del Norte State College</p>
-      </motion.div>
-
-      {/* Open-to-work badge — top-right */}
-      <motion.div
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.65, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute -top-3 right-4 inline-flex items-center gap-1.5 rounded-full border border-lilac-200/60 bg-white px-3 py-1.5 shadow-card"
-      >
-        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
-        <span className="text-[11px] font-semibold text-lilac-800">Open to work</span>
-      </motion.div>
+      <div className="absolute -top-2.5 right-3 inline-flex items-center gap-1.5 rounded-full border border-lilac-200/60 bg-white/95 px-2.5 py-1 shadow-card backdrop-blur-sm">
+        <span className="relative flex h-1.5 w-1.5">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70 opacity-75" />
+          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+        </span>
+        <span className="text-[10px] font-semibold text-lilac-800">Open to Work</span>
+      </div>
     </div>
   )
 }
@@ -84,71 +43,49 @@ function HeroSection() {
   return (
     <section
       id="home"
-      className="grid min-h-[calc(100svh-72px)] items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20"
+      className="grid items-center gap-8 py-6 md:grid-cols-2 md:gap-10 md:py-8 lg:gap-12"
       aria-label="Introduction"
     >
-      {/* ── LEFT: text ── */}
-      <div className="space-y-5">
-        <motion.p {...stagger(0)} className="text-xs font-semibold uppercase tracking-[0.28em] text-lilac-700">
-          Hello, I&apos;m
+      <div className="space-y-3.5 md:pr-1">
+        <motion.p {...stagger(0)} className="text-[11px] font-semibold uppercase tracking-[0.28em] text-lilac-600">
+          {heroContent.label}
         </motion.p>
 
-        <motion.h1 {...stagger(1)} className="font-display text-[2.4rem] font-bold leading-[1.1] text-lilac-900 sm:text-5xl lg:text-[3rem]">
-          Princess Angel
+        <motion.h1
+          {...stagger(1)}
+          className="font-display text-[2.15rem] font-semibold leading-[1.08] sm:text-[2.55rem] lg:text-[2.85rem]"
+        >
+          <span className="text-gradient">Princess Angel</span>
           <br />
-          <span className="page-heading">R. Paslot</span>
+          <span className="text-lilac-400">R. Paslot</span>
         </motion.h1>
 
-        <motion.p {...stagger(2)} className="text-base font-medium text-lilac-900/55 sm:text-lg">
-          IT &amp; Administrative Professional
+        <motion.p {...stagger(2)} className="text-sm font-semibold text-lilac-700 sm:text-[15px]">
+          {heroContent.headline}
         </motion.p>
 
-        <motion.span {...stagger(3)} className="block h-px w-10 bg-lilac-700/35" aria-hidden />
-
-        <motion.p {...stagger(4)} className="max-w-[46ch] text-[0.95rem] leading-[1.8] text-lilac-900/65">
-          I&apos;m an Information Technology graduate with capabilities in administrative support,
-          data management, documentation, and digital solutions. I combine technical knowledge
-          and organizational skills to support efficient business operations.
-        </motion.p>
-
-        {/* Expertise indicators */}
-        <motion.div {...stagger(5)} className="flex flex-wrap gap-2">
-          {expertise.map(({ label, icon: Icon }) => (
-            <span
-              key={label}
-              className="inline-flex items-center gap-1.5 rounded-full border border-lilac-200 bg-lilac-50 px-3.5 py-1.5 text-xs font-medium text-lilac-700"
-            >
-              <Icon className="h-3.5 w-3.5" aria-hidden />
-              {label}
-            </span>
+        <motion.div {...stagger(3)} className="max-w-[46ch] space-y-2 text-[0.9rem] leading-7 text-lilac-900/70">
+          {heroContent.paragraphs.slice(0, 2).map((p) => (
+            <p key={p.slice(0, 28)}>{p}</p>
           ))}
         </motion.div>
 
-        {/* CTA buttons */}
-        <motion.div {...stagger(6)} className="flex flex-wrap gap-3 pt-1">
-          <Link
-            to="/projects"
-            className="btn-primary"
-          >
+        <motion.div {...stagger(4)} className="flex flex-wrap gap-2.5 pt-1.5">
+          <Link to="/projects" className="btn-primary">
             View My Work
             <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
-          <a
-            href="/resume.pdf"
-            download
-            className="btn-secondary"
-          >
-            <ArrowDownToLine className="h-4 w-4" aria-hidden />
-            Download Resume
-          </a>
+          <Link to="/contact" className="btn-secondary">
+            Contact Me
+          </Link>
         </motion.div>
       </div>
 
-      {/* ── RIGHT: square photo ── */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.97 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.08 }}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.08 }}
+        className="flex justify-center md:justify-end"
       >
         <ProfilePhoto />
       </motion.div>

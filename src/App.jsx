@@ -49,7 +49,7 @@ function App() {
 
       <div className="relative z-10">
         <Navbar />
-        <main className="mx-auto w-full max-w-[1280px] px-6 pb-12 md:pb-16 lg:px-8">
+        <main className="mx-auto w-full max-w-[1280px] px-5 pb-8 md:pb-10 lg:px-8">
           <Suspense fallback={<div className="min-h-screen" aria-hidden />}>
             <div key={location.pathname} className="animate-fadeInUp">
               <Routes location={location}>

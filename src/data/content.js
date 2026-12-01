@@ -23,7 +23,7 @@ export const profile = {
   name: 'Princess Angel R. Paslot',
   email: 'princessangel.paslot@gmail.com',
   location: 'Davao del Norte, Philippines',
-  tagline: 'Administrative Support | Data Management | Digital Operations | IT Solutions',
+  tagline: 'Administrative Support | Social Media Management',
   summary:
     'IT graduate combining organizational skills, technical knowledge, and attention to detail to support administrative and digital operations.',
   github: 'https://github.com/princesspaslot',

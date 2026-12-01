@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -59,23 +59,30 @@
   }
 
   /* ─── Heading gradient ─────────────────────────────────────── */
-  /* Use .page-heading on every major h1/h2 that needs the gradient */
-  .page-heading {
-    @apply font-display font-bold;
-    background: linear-gradient(90deg, #623B98 0%, #A98BD7 100%);
+  .page-heading,
+  .text-gradient {
+    @apply font-display font-semibold;
+    background: linear-gradient(120deg, #3D2370 0%, #623B98 48%, #A98BD7 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
   }
 
-  /* Legacy alias kept for existing code */
   .gradient-text {
-    background: linear-gradient(90deg, #623B98 0%, #A98BD7 100%);
+    background: linear-gradient(120deg, #3D2370 0%, #623B98 48%, #A98BD7 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
+  }
+
+  .section-block {
+    @apply py-8 md:py-10;
+  }
+
+  .compact-card {
+    @apply rounded-2xl border border-lilac-200/60 bg-white p-4 shadow-card;
   }
 
   /* ─── Cards ────────────────────────────────────────────────── */
@@ -116,14 +123,14 @@
   .btn-primary,
   .premium-button {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white;
-    background-color: #623B98;
+    background: linear-gradient(120deg, #4D287D 0%, #623B98 55%, #8056B0 100%);
     box-shadow: 0 4px 16px rgba(98, 59, 152, 0.28);
-    transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    transition: filter 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
   }
 
   .btn-primary:hover,
   .premium-button:hover {
-    background-color: #4D287D;
+    filter: brightness(1.05);
     box-shadow: 0 6px 24px rgba(77, 40, 125, 0.32);
     transform: translateY(-1px);
   }
@@ -212,7 +219,7 @@
     padding: 20px;
     background: #ffffff;
     color: #1e1b2f;
-    font-family: 'Poppins', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
     line-height: 1.6;
     font-synthesis: none;
     text-rendering: optimizeLegibility;

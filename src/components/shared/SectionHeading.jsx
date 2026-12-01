@@ -1,10 +1,5 @@
 /**
- * SectionHeading — the single source of truth for every section title.
- *
- * eyebrow  : small uppercase label above the heading (e.g. "About Me")
- * title    : the main heading — rendered with the purple gradient
- * subtitle : optional supporting sentence in secondary text
- * align    : 'center' (default) | 'left'
+ * SectionHeading — consistent section titles across all pages.
  */
 function SectionHeading({ eyebrow, title, subtitle, align = 'center' }) {
   const isLeft = align === 'left'
@@ -12,15 +7,17 @@ function SectionHeading({ eyebrow, title, subtitle, align = 'center' }) {
   return (
     <div className={`${isLeft ? '' : 'mx-auto text-center'} max-w-3xl`}>
       {eyebrow ? (
-        <p className="section-kicker">{eyebrow}</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-lilac-600">
+          {eyebrow}
+        </p>
       ) : null}
 
-      <h2 className="page-heading mt-2 text-2xl sm:text-3xl lg:text-[2rem] leading-snug">
+      <h2 className="mt-1.5 font-display text-[1.85rem] font-semibold leading-tight text-gradient sm:text-[2.15rem]">
         {title}
       </h2>
 
       {subtitle ? (
-        <p className="mt-3 text-sm leading-7 text-lilac-900/55 sm:text-[0.95rem] sm:leading-8">
+        <p className="mt-2.5 text-sm leading-7 text-lilac-900/60 sm:text-[0.92rem]">
           {subtitle}
         </p>
       ) : null}

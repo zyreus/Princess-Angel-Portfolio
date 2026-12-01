@@ -6,25 +6,39 @@ import graphicDesignSampleSeven from '../assets/graphic-design-sample-7.png'
 import medicalTriageDashboard from '../assets/medical-triage-dashboard.png'
 import projectDashboard from '../assets/mabuhightrack-dashboard.png'
 import photographySampleFour from '../assets/photography-sample-4.png'
+import creativebloxPackagingDesign from '../assets/creativeblox/packaging-design.jpg'
+import creativebloxLogoDesign from '../assets/creativeblox/logo-design.jpg'
+import creativebloxProductPhotography from '../assets/creativeblox/product-photography.jpg'
+import creativebloxAmazonAPlus from '../assets/creativeblox/amazon-a-plus-content.jpg'
+import creativebloxTikTokAffiliate from '../assets/creativeblox/tiktok-affiliate-video.jpg'
+import creativebloxWhiteLabel from '../assets/creativeblox/white-label-services.jpg'
+import creativebloxProductVideos from '../assets/creativeblox/product-videos.jpg'
+import creativebloxBrandIntro from '../assets/creativeblox/brand-introduction.jpg'
+import creativebloxAmazonListingReview from '../assets/creativeblox/amazon-listing-review.jpg'
+import creativebloxHowCanHelp from '../assets/creativeblox/how-creativeblox-can-help.jpg'
+import creativebloxAmazonKeyUpdates from '../assets/creativeblox/amazon-3-key-updates.jpg'
+import creativebloxDesignToProductCosmic from '../assets/creativeblox/design-to-product-cosmic-odyssey.jpg'
+import creativebloxAmazonRequirements from '../assets/creativeblox/amazon-listing-requirements.jpg'
+import creativebloxDesignToProductPlayworks from '../assets/creativeblox/design-to-product-playworks.jpg'
 
 export const roles = [
   'Administrative Support',
-  'Data Management',
-  'Digital Operations',
-  'IT Solutions',
-  'Office Operations',
+  'Social Media Management',
+  'HR Assistance',
 ]
 
 export const profile = {
   name: 'Princess Angel R. Paslot',
   email: 'princessangel.paslot@gmail.com',
-  location: 'Davao del Norte, Philippines',
-  tagline: 'Administrative Support | Data Management | Digital Operations | IT Solutions',
+  phone: '09676498162',
+  location: 'Carmen, Davao del Norte, Philippines',
+  tagline: 'Administrative Support | Social Media Management',
   summary:
-    'I am an Information Technology graduate with a strong interest in administrative operations, data management, and digital solutions. I bring together technical knowledge, organizational skills, and attention to detail to support efficient workflows and business operations.',
+    'Helping businesses stay organized, manage daily operations, and build a consistent online presence through reliable administrative support and creative social media management.',
   github: 'https://github.com/princesspaslot',
   linkedin: 'https://www.linkedin.com/in/princess-angel-paslot-03568b315/',
   facebook: 'https://www.facebook.com/yourprincess.angel',
+  portfolioUrl: 'https://princess-angel-portfolio.vercel.app/',
 }
 
 export const stats = [
@@ -36,84 +50,110 @@ export const stats = [
 
 export const skillCategories = [
   {
-    category: 'Administrative & Office Support',
+    category: 'Administrative Support',
     icon: 'Briefcase',
     tools: [
-      'Document Preparation',
-      'File & Records Organization',
-      'Administrative Coordination',
-      'Scheduling & Task Management',
-      'Report Preparation',
-      'Business Correspondence',
+      'Email and Inbox Management',
+      'Calendar and Schedule Management',
+      'Data Entry and Record Keeping',
+      'Document Preparation and Formatting',
+      'File and Folder Organization',
+      'Internet Research',
+      'Task Management and Coordination',
+      'Meeting Coordination',
+      'Appointment Scheduling',
+      'Follow Up Management',
+      'Information Organization',
+      'Time Management',
+      'Attention to Detail',
+      'Multitasking',
+      'Administrative Assistance',
     ],
   },
   {
-    category: 'Data Management & Documentation',
-    icon: 'Database',
-    tools: [
-      'Data Entry',
-      'Microsoft Excel',
-      'Google Sheets',
-      'Data Organization',
-      'Database Management',
-      'Digital Record Keeping',
-      'Information Management',
-    ],
-  },
-  {
-    category: 'HR & Operations Support',
-    icon: 'Users',
-    tools: [
-      'Contractor Information Tracking',
-      'Personnel Records Organization',
-      'Recruitment Coordination Support',
-      'Contractor Pool Monitoring',
-      'Capacity Tracking',
-      'Operational Reporting',
-    ],
-  },
-  {
-    category: 'Digital & Creative Operations',
+    category: 'Social Media Management',
     icon: 'Monitor',
     tools: [
-      'WordPress Content Management',
-      'Website Administration',
       'Social Media Management',
+      'Content Planning',
+      'Content Calendar Creation',
+      'Social Media Content Creation',
+      'Caption Writing and Copywriting',
       'Content Scheduling',
-      'Canva',
-      'Digital Content Organization',
+      'Social Media Page Management',
+      'Community Engagement',
+      'Basic Graphic Design',
+      'Branding and Visual Consistency',
+      'Content Research',
+      'Engagement Monitoring',
+      'Social Media Marketing Support',
+      'Creative Content Development',
     ],
   },
   {
-    category: 'Information Technology',
+    category: 'Human Resources Support',
+    icon: 'Users',
+    tools: [
+      'Recruitment Assistance',
+      'Applicant Coordination',
+      'Resume Screening Support',
+      'Interview Scheduling',
+      'Candidate Communication',
+      'Employee Records Management',
+      'HR Documentation',
+      'Employee Information Organization',
+      'Administrative HR Support',
+      'Recruitment Coordination',
+    ],
+  },
+  {
+    category: 'Technical & Digital Skills',
     icon: 'Code',
     tools: [
-      'HTML & CSS',
-      'JavaScript',
-      'PHP & Laravel',
-      'MySQL',
-      'React.js',
-      'Bootstrap',
-      'Git & GitHub',
+      'Computer Proficiency',
+      'Digital File Management',
+      'Basic Troubleshooting',
+      'Online Collaboration',
+      'Software Navigation',
+      'AI Assisted Productivity',
+      'Basic Website Management',
+      'Data and Information Management',
+      'Technology Adaptability',
+      'Digital Workflow Organization',
     ],
   },
 ]
 
 // Legacy skills array kept for backward compatibility
-export const skills = [
-  { category: 'Administrative & Office Support', level: null, tools: ['Document Preparation', 'File & Records Organization', 'Administrative Coordination', 'Scheduling & Task Management', 'Report Preparation', 'Business Correspondence'] },
-  { category: 'Data Management', level: null, tools: ['Data Entry', 'Microsoft Excel', 'Google Sheets', 'Data Organization', 'Database Management', 'Digital Record Keeping'] },
-  { category: 'HR & Operations Support', level: null, tools: ['Contractor Information Tracking', 'Personnel Records Organization', 'Recruitment Coordination', 'Operational Reporting'] },
-  { category: 'Digital & Creative Operations', level: null, tools: ['WordPress Content Management', 'Website Administration', 'Social Media Management', 'Canva', 'Content Scheduling'] },
-  { category: 'Information Technology', level: null, tools: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel', 'MySQL', 'React.js', 'Git & GitHub'] },
-]
+export const skills = skillCategories.map(({ category, tools }) => ({
+  category,
+  level: null,
+  tools,
+}))
 
 export const projectCategories = [
   'All',
   'Administrative & Business Systems',
   'Information Management Systems',
-  'Web & Software Development',
   'Creative Works',
+  'Social Media Content',
+]
+
+const creativebloxSocialMediaGallery = [
+  { src: creativebloxPackagingDesign, label: 'Packaging Design' },
+  { src: creativebloxLogoDesign, label: 'Logo Design' },
+  { src: creativebloxProductPhotography, label: 'Product Photography' },
+  { src: creativebloxAmazonAPlus, label: 'Amazon A+ Content' },
+  { src: creativebloxTikTokAffiliate, label: 'TikTok Affiliate Video' },
+  { src: creativebloxWhiteLabel, label: 'White Label Services' },
+  { src: creativebloxProductVideos, label: 'Product Videos' },
+  { src: creativebloxBrandIntro, label: 'Brand Introduction' },
+  { src: creativebloxAmazonListingReview, label: 'Amazon Listing Review' },
+  { src: creativebloxHowCanHelp, label: 'How CreativeBlox Can Help' },
+  { src: creativebloxAmazonKeyUpdates, label: 'Amazon 3 Key Updates' },
+  { src: creativebloxAmazonRequirements, label: 'Amazon Listing Requirements' },
+  { src: creativebloxDesignToProductCosmic, label: 'Design to Final Product — Cosmic Odyssey' },
+  { src: creativebloxDesignToProductPlayworks, label: 'Design to Final Product — PlayWorks' },
 ]
 
 const graphicDesignReviewLinks = [
@@ -137,6 +177,18 @@ const pictureReviewLinks = [
 ]
 
 export const projects = [
+  {
+    id: 'creativeblox-social-media',
+    title: 'CreativeBlox Social Media Content',
+    role: 'Social Media Manager',
+    description:
+      'Social media posts and brand visuals created for CreativeBlox Multimedia Studio — service showcases, Amazon listing education, brand storytelling, and design-to-product campaigns that keep the brand active and consistent online.',
+    category: 'Social Media Content',
+    image: creativebloxBrandIntro,
+    stack: ['Canva', 'Content Creation', 'Brand Consistency', 'Copywriting'],
+    stats: ['Service showcases', 'Amazon education posts', 'Brand campaigns', 'Design-to-product stories'],
+    gallery: creativebloxSocialMediaGallery,
+  },
   {
     id: 'mabuhightrack',
     title: 'MabuHighTrack',
@@ -314,33 +366,41 @@ export const certificateFilters = [
 export const workExperience = [
   {
     id: 'creativeblox',
-    company: 'CreativeBlox Multimedia Services',
-    role: 'Junior Graphic Designer / Digital Operations Support',
-    type: 'Independent Contractor',
-    period: 'May 4, 2026 – Present',
+    company: 'CreativeBlox Multimedia Studio',
+    role: 'HR Assistant | Social Media Manager',
+    type: 'Professional Role',
+    period: 'September 1, 2026 – Present',
+    description:
+      'I currently handle HR related responsibilities and social media management, combining administrative coordination with creative and digital tasks. My role involves supporting internal processes, organizing information, assisting with recruitment activities, and helping maintain the company\'s online presence.',
     responsibilities: [
-      'Prepared weekly reports and organized internal documentation.',
-      'Maintained contractor pool trackers and specialty records.',
-      'Assisted in contractor pre-qualification and coordination processes.',
-      'Organized social media content and posting schedules.',
-      'Assisted with WordPress content management and website updates.',
-      'Reviewed internal policies and employee/contractor documentation.',
-      'Supported digital operations and administrative coordination.',
+      'Assist with HR and administrative tasks',
+      'Support recruitment and applicant coordination',
+      'Assist with applicant screening and interview scheduling',
+      'Organize HR documents and employee information',
+      'Coordinate communications and schedules',
+      'Create social media content',
+      'Write captions and promotional copy',
+      'Assist with content planning and scheduling',
+      'Manage and maintain social media pages',
+      'Support the company\'s digital presence and brand consistency',
+      'Handle other administrative and operational tasks as needed',
     ],
-    skills: ['Documentation', 'Coordination', 'WordPress', 'Social Media', 'Records Management', 'Reporting'],
+    skills: ['HR Support', 'Recruitment Coordination', 'Social Media', 'Content Creation', 'Administration'],
   },
   {
     id: 'ojt',
     company: 'On-the-Job Training (OJT)',
     role: 'OJT Team Leader / System Developer',
     type: 'Academic Internship',
-    period: '2025',
+    period: 'February 2026 – May 2026',
+    description:
+      'Led coordination and delivery for internship projects while contributing to system development and documentation.',
     responsibilities: [
-      'Led team coordination, task distribution, and project delivery.',
-      'Developed and contributed to the Medical Triage System.',
-      'Prepared documentation, progress reports, and technical records.',
-      'Coordinated with supervisors and stakeholders on project requirements.',
-      'Applied knowledge in system analysis, development, and testing.',
+      'Led team coordination, task distribution, and project delivery',
+      'Prepared documentation, progress reports, and technical records',
+      'Applied knowledge in system analysis, development, and testing',
+      'Developed and contributed to the Medical Triage System',
+      'Coordinated with supervisors and stakeholders on project requirements',
     ],
     skills: ['Team Leadership', 'System Development', 'Documentation', 'Project Management', 'Communication'],
   },
@@ -348,27 +408,31 @@ export const workExperience = [
 
 export const toolsAndTechnologies = [
   {
-    group: 'Office Productivity',
-    items: ['Microsoft Word', 'Microsoft Excel', 'Microsoft PowerPoint', 'Google Docs', 'Google Sheets'],
+    group: 'Google Workspace',
+    items: ['Gmail', 'Google Docs', 'Google Sheets', 'Google Drive', 'Google Calendar', 'Google Meet'],
   },
   {
-    group: 'Design & Content',
-    items: ['Canva', 'WordPress', 'Adobe Photoshop'],
+    group: 'Communication & Collaboration',
+    items: ['Slack', 'Zoom', 'Microsoft Teams'],
   },
   {
-    group: 'Development',
-    items: ['PHP', 'Laravel', 'JavaScript', 'React.js', 'MySQL', 'HTML & CSS'],
+    group: 'Social Media & Content Creation',
+    items: ['Canva', 'Meta Business Suite', 'Facebook', 'Instagram', 'TikTok'],
   },
   {
-    group: 'Collaboration & Productivity',
-    items: ['GitHub', 'Git', 'Vercel', 'Google Drive'],
+    group: 'Productivity & Project Management',
+    items: ['Trello', 'Microsoft Word', 'Microsoft Excel', 'Microsoft PowerPoint'],
+  },
+  {
+    group: 'AI & Productivity Tools',
+    items: ['ChatGPT', 'AI-powered writing and brainstorming tools'],
   },
 ]
 
 export const achievements = [
   { year: '2026', title: 'Junior Digital Operations Support at CreativeBlox', type: 'Work Experience', description: 'Provides administrative and digital operations support as an independent contractor, handling documentation, coordination, records management, and content operations.' },
   { year: '2026', title: 'Developed MabuHighTrack System', type: 'System Development', description: 'Led planning and analysis for a student performance tracking platform with dashboards and prediction insights.' },
-  { year: '2025', title: 'OJT Team Leader', type: 'Leadership', description: 'Coordinated team responsibilities, project delivery, and documentation while contributing to a medical triage system.' },
+  { year: '2026', title: 'OJT Team Leader', type: 'Leadership', description: 'Coordinated team responsibilities, project delivery, and documentation while contributing to a medical triage system.' },
   { year: '2025', title: 'Full Stack Development Training', type: 'Training', description: 'Completed hands-on development training covering modern web application structure and deployment practices.' },
   { year: '2024', title: 'Academic and Creative Recognition', type: 'Awards & Recognition', description: 'Built a multidisciplinary portfolio across technology, creative media, presentations, and user-centered design.' },
 ]

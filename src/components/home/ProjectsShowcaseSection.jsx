@@ -16,18 +16,17 @@ function ProjectsShowcaseSection({ compact = false }) {
   }, [activeCategory, compact])
 
   return (
-    <MotionSection id="projects" className="space-y-10 sm:space-y-12">
-      <div className="mx-auto max-w-[760px] text-center">
+    <MotionSection id="projects" className="space-y-5 sm:space-y-6">
+      <div className="mx-auto max-w-[720px] text-center">
         <SectionHeading
-          eyebrow="Projects"
-          title="Systems, Applications & Creative Works"
-          subtitle="A categorized portfolio spanning administrative systems, information management, software development, and creative works."
+          eyebrow="My Work"
+          title="My Work"
+          subtitle="A collection of projects and work samples that showcase skills in administrative support, social media management, content creation, organization, and digital tools."
         />
       </div>
 
-      {/* Filter pills */}
       <div className="flex justify-center">
-        <div className="inline-flex max-w-full flex-wrap justify-center gap-2 rounded-2xl border border-lilac-200/60 bg-white p-2 shadow-card">
+        <div className="inline-flex max-w-full flex-wrap justify-center gap-1.5 rounded-xl border border-lilac-200/60 bg-white p-1.5 shadow-card">
           {projectCategories.map((category) => {
             const isActive = activeCategory === category
             return (
@@ -35,7 +34,7 @@ function ProjectsShowcaseSection({ compact = false }) {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`rounded-xl px-4 py-2 text-xs font-semibold transition duration-200 sm:text-sm ${isActive
+                className={`rounded-lg px-3 py-1.5 text-[12px] font-semibold transition duration-200 sm:text-[13px] ${isActive
                   ? 'bg-lilac-700 text-white shadow-soft'
                   : 'text-lilac-900/60 hover:bg-lilac-50 hover:text-lilac-700'
                   }`}
@@ -46,16 +45,19 @@ function ProjectsShowcaseSection({ compact = false }) {
           })}
         </div>
       </div>
-      <motion.div layout className="grid auto-rows-fr grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <motion.div
+        layout
+        className="mx-auto grid w-full max-w-4xl auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-2 md:gap-5"
+      >
         <AnimatePresence mode="popLayout">
           {visibleProjects.map((project) => (
             <motion.div
               layout
               key={project.id}
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.24 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.22 }}
               className="flex h-full min-w-0"
             >
               <ProjectCard {...project} />

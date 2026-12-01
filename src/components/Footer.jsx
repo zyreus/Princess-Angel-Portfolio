@@ -38,15 +38,15 @@ function Footer() {
 
   return (
     <footer className="border-t border-lilac-200/50 bg-white">
-      <div className="mx-auto w-full max-w-[1280px] px-5 py-10 lg:px-8">
-
-        <div className="grid gap-8 md:grid-cols-[1fr_auto]">
-
-          {/* Brand */}
-          <div className="max-w-sm space-y-3">
-            <p className="font-display text-base font-semibold text-lilac-900">Princess Angel R. Paslot</p>
-            <p className="text-sm text-lilac-900/55">IT &amp; Administrative Professional — administrative support, data management, digital operations, and IT solutions.</p>
-            <div className="flex items-center gap-3 pt-1">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-7 lg:px-8">
+        <div className="grid gap-6 md:grid-cols-[1.2fr_auto] md:items-start">
+          <div className="max-w-md space-y-2">
+            <p className="font-display text-xl font-semibold text-lilac-900">Princess Angel R. Paslot</p>
+            <p className="text-sm text-lilac-700">Administrative Support | Social Media Management</p>
+            <p className="text-xs leading-5 text-lilac-900/55">
+              Helping businesses stay organized and grow digitally through reliable support and creative content.
+            </p>
+            <div className="flex items-center gap-2 pt-1">
               {socialLinks.map(({ label, href, Icon }) => (
                 <a
                   key={label}
@@ -62,10 +62,9 @@ function Footer() {
             </div>
           </div>
 
-          {/* Quick links */}
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-lilac-700">Quick Links</p>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-lilac-700">Navigate</p>
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-1">
               {footerLinks.map((link) => (
                 <li key={link.label}>
                   <Link to={link.path} className="text-sm text-lilac-900/60 transition hover:text-lilac-700">
@@ -77,10 +76,9 @@ function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-lilac-100 pt-6 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-lilac-100 pt-4 sm:flex-row">
           <p className="text-xs text-lilac-900/45">
-            © 2026 Princess Angel R. Paslot. All rights reserved.
+            © {new Date().getFullYear()} Princess Angel R. Paslot. All rights reserved.
           </p>
           <button
             type="button"

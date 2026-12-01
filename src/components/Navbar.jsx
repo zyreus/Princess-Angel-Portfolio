@@ -1,6 +1,7 @@
 import { ArrowDownToLine, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { RESUME_PDF_FILENAME, RESUME_PDF_PATH } from '../data/siteContent'
 
 const navLinks = [
   { label: 'Home', path: '/' },
@@ -19,11 +20,10 @@ function Navbar() {
 
   const closeMenu = () => setIsMenuOpen(false)
 
-  // Close mobile menu on route change
   useEffect(() => { setIsMenuOpen(false) }, [pathname])
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10)
+    const handleScroll = () => setIsScrolled(window.scrollY > 8)
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -35,22 +35,26 @@ function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-lilac-200/50 bg-white/95 backdrop-blur-sm transition-shadow duration-300 ${isScrolled ? 'shadow-[0_1px_12px_rgba(91,58,142,0.07)]' : ''}`}
+      className={`sticky top-0 z-50 border-b border-lilac-200/40 bg-white/90 backdrop-blur-md transition-shadow duration-300 ${isScrolled ? 'shadow-[0_1px_12px_rgba(91,58,142,0.07)]' : ''}`}
     >
-      <nav className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-5 py-3.5 lg:px-8">
-
-        {/* Logo */}
+      <nav className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-3 px-5 lg:h-[68px] lg:px-8">
         <Link
           to="/"
-          className="flex shrink-0 items-center gap-2.5 text-sm font-semibold text-lilac-900 transition duration-200 hover:text-lilac-700"
+          className="group flex shrink-0 items-center gap-2 text-lilac-900 transition duration-200 hover:text-lilac-700"
         >
-          <span className="grid h-8 w-8 overflow-hidden rounded-lg border border-lilac-200/60 bg-white shadow-sm">
-            <img src="/site-icon.png" alt="" className="h-full w-full object-cover" aria-hidden />
+          <span className="relative grid h-9 w-9 overflow-hidden rounded-full border border-lilac-200/70 bg-lilac-50 shadow-sm ring-2 ring-white">
+            <img
+              src="/images/nav-avatar.png"
+              alt=""
+              className="h-full w-full object-cover object-center"
+              aria-hidden
+            />
           </span>
-          <span className="hidden sm:block tracking-tight">Princess Angel R. Paslot</span>
+          <span className="hidden text-[15px] font-medium tracking-tight sm:block md:text-[16px]">
+            Princess Angel R. Paslot
+          </span>
         </Link>
 
-        {/* Desktop nav links */}
         <div className="hidden items-center gap-0.5 xl:flex">
           {navLinks.map((link) => (
             <NavLink
@@ -58,46 +62,42 @@ function Navbar() {
               to={link.path}
               end={link.path === '/'}
               className={() =>
-                `relative px-3.5 py-2 text-[13px] font-medium transition duration-200 ${isActive(link.path)
+                `relative px-2.5 py-1.5 text-[13px] font-medium transition duration-200 ${isActive(link.path)
                   ? 'text-lilac-700'
-                  : 'text-lilac-900/60 hover:text-lilac-700'
+                  : 'text-lilac-900/55 hover:text-lilac-700'
                 }`
               }
             >
               {link.label}
               {isActive(link.path) ? (
-                <span className="absolute bottom-0.5 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-lilac-700" />
+                <span className="absolute bottom-0 left-1/2 h-0.5 w-3.5 -translate-x-1/2 rounded-full bg-lilac-700" />
               ) : null}
             </NavLink>
           ))}
         </div>
 
-        {/* Desktop resume button */}
         <a
-          href="/resume.pdf"
-          download
-          className="btn-primary hidden px-4 py-2 text-xs xl:inline-flex"
+          href={RESUME_PDF_PATH}
+          download={RESUME_PDF_FILENAME}
+          className="btn-primary hidden h-9 px-3.5 py-0 text-xs xl:inline-flex"
         >
           <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden />
           Resume
         </a>
 
-        {/* Mobile hamburger */}
         <button
           type="button"
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-lilac-200 bg-white px-3 py-2 text-xs font-medium text-lilac-700 transition hover:border-lilac-300 hover:bg-lilac-50 xl:hidden"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-lilac-200 bg-white px-3 text-xs font-medium text-lilac-700 transition hover:border-lilac-300 hover:bg-lilac-50 xl:hidden"
           aria-expanded={isMenuOpen}
           aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
         >
           {isMenuOpen ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
-          <span className="sr-only">{isMenuOpen ? 'Close' : 'Menu'}</span>
         </button>
       </nav>
 
-      {/* Mobile menu */}
       {isMenuOpen ? (
-        <div className="border-t border-lilac-100 bg-white px-5 pb-4 pt-2 xl:hidden">
+        <div className="border-t border-lilac-100 bg-white px-5 pb-3 pt-2 xl:hidden">
           <nav className="flex flex-col gap-0.5">
             {navLinks.map((link) => (
               <NavLink
@@ -106,7 +106,7 @@ function Navbar() {
                 end={link.path === '/'}
                 onClick={closeMenu}
                 className={() =>
-                  `rounded-xl px-3 py-2.5 text-sm font-medium transition duration-150 ${isActive(link.path)
+                  `rounded-xl px-3 py-2 text-sm font-medium transition duration-150 ${isActive(link.path)
                     ? 'bg-lilac-100 text-lilac-800'
                     : 'text-lilac-900/70 hover:bg-lilac-50 hover:text-lilac-700'
                   }`
@@ -115,10 +115,10 @@ function Navbar() {
                 {link.label}
               </NavLink>
             ))}
-            <div className="mt-2 pt-2 border-t border-lilac-100">
+            <div className="mt-2 border-t border-lilac-100 pt-2">
               <a
-                href="/resume.pdf"
-                download
+                href={RESUME_PDF_PATH}
+                download={RESUME_PDF_FILENAME}
                 onClick={closeMenu}
                 className="btn-primary w-full"
               >

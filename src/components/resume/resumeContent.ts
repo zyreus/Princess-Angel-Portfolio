@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 
 export const contactItems = [
-  { icon: Phone, label: 'Phone', value: '09671460857', href: 'tel:09671460857' },
+  { icon: Phone, label: 'Phone', value: '09676498162', href: 'tel:09676498162' },
   { icon: Mail, label: 'Email', value: 'princessangel.paslot@gmail.com', href: 'mailto:princessangel.paslot@gmail.com' },
   { icon: MapPin, label: 'Address', value: 'Purok 5 Mabuhay, Carmen, Davao del Norte' },
   { icon: FileText, label: 'Portfolio', value: 'princess-angel-portfolio.vercel.app', href: 'https://princess-angel-portfolio.vercel.app/' },
@@ -108,8 +108,8 @@ export const resumeMeta = {
   fullName: 'Princess Angel Rentuaya Paslot',
   lastName: 'Paslot',
   degree: 'Bachelor of Science in Information Technology',
-  role: 'IT & Administrative Professional',
-  shortIntro: 'IT graduate with expertise in administrative support, data management, documentation, and digital operations.',
+  role: 'Administrative Support | Social Media Management',
+  shortIntro: 'IT graduate supporting administrative operations, HR assistance, and social media management.',
   label: 'Candidate Profile',
   badge: 'Open to Opportunities',
   sectionLabel: 'Professional Details',

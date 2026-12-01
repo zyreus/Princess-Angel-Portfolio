@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Search, Sparkles } from 'lucide-react'
 import CertificateCard from '../components/certificates/CertificateCard'
 import CertificateModal from '../components/certificates/CertificateModal'
+import ImageLightbox from '../components/shared/ImageLightbox'
 import SectionHeading from '../components/shared/SectionHeading'
 import { certificateFilters, certificates } from '../data/portfolio'
 
@@ -24,6 +25,8 @@ function Certificates() {
   const [activeCertificate, setActiveCertificate] = useState(null)
   const [activeFilter, setActiveFilter] = useState('All')
   const [searchTerm, setSearchTerm] = useState('')
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [lightboxIndex, setLightboxIndex] = useState(0)
 
   const visibleCertificates = useMemo(() => {
     return certificates.filter((certificate) => {
@@ -34,11 +37,27 @@ function Certificates() {
     })
   }, [activeFilter, searchTerm])
 
+  const lightboxImages = useMemo(
+    () =>
+      visibleCertificates.map((certificate) => ({
+        src: certificate.image,
+        label: certificate.title,
+        alt: `${certificate.title} certificate`,
+      })),
+    [visibleCertificates],
+  )
+
+  const openCertificateLightbox = (certificate) => {
+    const index = visibleCertificates.findIndex((item) => item.id === certificate.id)
+    setLightboxIndex(index >= 0 ? index : 0)
+    setLightboxOpen(true)
+  }
+
   return (
-    <section className="space-y-12 py-12 md:py-16">
+    <section className="space-y-8 py-8 md:py-10">
       <SectionHeading
-        eyebrow="Certificates"
-        title="Certificates & Credentials"
+        eyebrow="Credentials"
+        title="Certificates"
         subtitle="Training records, seminars, and academic certifications with searchable filters and preview."
       />
 
@@ -80,19 +99,23 @@ function Certificates() {
             })}
           </div>
 
-          <motion.div layout className="grid auto-rows-fr grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <motion.div layout className="grid auto-rows-fr grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-5">
             <AnimatePresence mode="popLayout">
-              {visibleCertificates.map((certificate, index) => (
+              {visibleCertificates.map((certificate) => (
                 <motion.div
                   layout
                   key={certificate.id}
-                  initial={{ opacity: 0, scale: 0.96 }}
+                  initial={{ opacity: 0, scale: 0.98 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.24 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.22 }}
                   className="flex h-full min-w-0"
                 >
-                  <CertificateCard certificate={certificate} index={index} onPreview={setActiveCertificate} />
+                  <CertificateCard
+                    certificate={certificate}
+                    onPreview={setActiveCertificate}
+                    onOpenImage={openCertificateLightbox}
+                  />
                 </motion.div>
               ))}
             </AnimatePresence>
@@ -114,7 +137,18 @@ function Certificates() {
         </div>
       </div>
 
-      <CertificateModal certificate={activeCertificate} onClose={() => setActiveCertificate(null)} />
+      <CertificateModal
+        certificate={activeCertificate}
+        gallery={visibleCertificates}
+        onClose={() => setActiveCertificate(null)}
+      />
+
+      <ImageLightbox
+        open={lightboxOpen}
+        images={lightboxImages}
+        startIndex={lightboxIndex}
+        onClose={() => setLightboxOpen(false)}
+      />
     </section>
   )
 }
